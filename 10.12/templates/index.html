@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Генератор приветствия</title>
+</head>
+<body>
+
+    <h1>Генератор приветствия</h1>
+    {% if error %}
+    <p style="color: red;">{{ error }}</p>
+    {% endif %}
+
+    <form action="/result" method="POST">
+        <label>Имя:</label>
+        <input type="text" name="username" required>
+
+        <label>Возраст:</label>
+        <input type="number" name="age" required>
+        <label>Направление:</label>
+        <select name="direction" required>
+            <option value="Python">Python</option>
+            <option value="Web-разработка">Web-разработка</option>
+            <option value="Тестирование">Тестирование</option>
+        </select>
+
+        <label>Цель участия:</label>
+        <textarea name="goal" required></textarea>
+        <button type="submit">Отправить заявку</button>
+    </form>
+</body>
+</html>
