@@ -1,0 +1,16 @@
+<h1>Все заявки</h1>
+
+{% if applications %}
+    {% for item in applications %}
+        <hr>
+        <h3>Заявка №{{ loop.index }}</h3>
+        <p>{{ item.name }}</p>
+        <p>Возраст: {{ item.age }}</p>
+        <p>Направление: {{ item.direction }}</p>
+        <p>Цель: {{ item.goal }}</p>
+    {% endfor %}
+{% else %}
+    <p>Пока заявок нет.</p>
+{% endif %}
+
+<a href="/">Вернуться к форме</a>
