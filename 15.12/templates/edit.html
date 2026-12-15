@@ -1,0 +1,34 @@
+<h1>Редактирование заявки</h1>
+<form method="POST">
+    <label>Имя:</label>
+    <input type="text" name="username"
+           value="{{ application['name'] }}" required>
+
+    <label>Возраст:</label>
+    <input type="number" name="age"
+           value="{{ application['age'] }}" required>
+
+    <label>Направление:</label>
+<select name="direction">
+    <option value="Python"
+        {% if application['direction'] == 'Python' %}selected{% endif %}>
+        Python
+    </option>
+
+    <option value="Web-разработка"
+        {% if application['direction'] == 'Web-разработка' %}selected{% endif %}>
+        Web-разработка
+    </option>
+
+    <option value="Тестирование"
+        {% if application['direction'] == 'Тестирование' %}selected{% endif %}>
+        Тестирование
+    </option>
+</select>
+
+    <label>Цель:</label>
+    <textarea name="goal" required>{{ application['goal'] }}</textarea>
+
+    <button type="submit">Сохранить изменения</button>
+</form>
+<a href="/applications">Отмена</a>
